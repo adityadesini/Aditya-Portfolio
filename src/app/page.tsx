@@ -17,7 +17,7 @@ export default function Home() {
     <>
       <SiteHeader />
       <main className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <section id="top" className="grid min-h-[84vh] scroll-mt-0 items-center gap-8 py-14 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(19rem,25rem)] lg:gap-12">
+        <section id="top" className="grid min-h-[84vh] scroll-mt-20 items-center gap-8 py-14 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(19rem,25rem)] lg:gap-12">
           <div className="relative z-10">
             <p className="mb-7 flex items-center gap-3 text-[11px] uppercase tracking-[0.24em] text-[#657267]">
               <span className="h-px w-8 bg-[#d6ff63]" /> Personal portfolio
@@ -44,7 +44,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="about" className="scroll-mt-0 border-t border-[#354432]/[0.12] py-16 sm:py-20">
+        <section id="about" className="scroll-mt-20 border-t border-[#354432]/[0.12] py-16 sm:py-20">
           <SectionHeading eyebrow="About me" title="Curiosity, grounded in analysis." />
           <div className="grid gap-5 lg:grid-cols-2">
             {aboutParagraphs.map((paragraph, index) => (
@@ -55,14 +55,14 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="skills" className="scroll-mt-0 border-t border-[#354432]/[0.12] py-16 sm:py-20">
+        <section id="skills" className="scroll-mt-20 border-t border-[#354432]/[0.12] py-16 sm:py-20">
           <SectionHeading eyebrow="Technical skills" title="A broad toolkit for complex questions." />
           <div className="grid gap-4 sm:grid-cols-2">
             {skillCategories.map((category) => <Reveal key={category.number}><SkillCategoryCard {...category} /></Reveal>)}
           </div>
         </section>
 
-        <section id="work" className="scroll-mt-0 border-t border-[#354432]/[0.12] py-16 sm:py-20">
+        <section id="work" className="scroll-mt-20 border-t border-[#354432]/[0.12] py-16 sm:py-20">
           <SectionHeading eyebrow="Selected work" title="Projects">
             <WorkTagline />
           </SectionHeading>
@@ -71,7 +71,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="research" className="scroll-mt-0 border-t border-[#354432]/[0.12] py-16 sm:py-20">
+        <section id="research" className="scroll-mt-20 border-t border-[#354432]/[0.12] py-16 sm:py-20">
           <SectionHeading eyebrow="Research interests" title="Systems, markets, and the forces shaping them." />
           <div className="flex flex-wrap gap-2.5">
             {researchInterests.map((interest) => <span key={interest} className="rounded-full border border-[#354432]/[0.12] bg-white/80 px-4 py-2.5 text-xs text-[#566258] sm:text-sm">{interest}</span>)}
@@ -82,12 +82,12 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="achievements" className="scroll-mt-0 border-t border-[#354432]/[0.12] py-16 sm:py-20">
+        <section id="achievements" className="scroll-mt-20 border-t border-[#354432]/[0.12] py-16 sm:py-20">
           <SectionHeading eyebrow="Milestones" title="Achievements" />
           <div className="rounded-2xl border border-dashed border-[#354432]/[0.16] bg-white/75 p-6 text-sm leading-6 text-[#657267]">Achievements and awards have not been provided yet.</div>
         </section>
 
-        <section id="certifications" className="scroll-mt-0 border-t border-[#354432]/[0.12] py-16 sm:py-20">
+        <section id="certifications" className="scroll-mt-20 border-t border-[#354432]/[0.12] py-16 sm:py-20">
           <SectionHeading eyebrow="Learning" title="Certifications" />
           <nav aria-label="Certification categories" className="mb-10 flex flex-wrap gap-2">
             {certificationCategories.map((category) => (
@@ -96,7 +96,7 @@ export default function Home() {
           </nav>
           <div className="space-y-12">
             {certificationCategories.map((category) => (
-              <section key={category} id={`cert-category-${category.toLowerCase().replaceAll(" ", "-")}`} aria-labelledby={`heading-${category.toLowerCase().replaceAll(" ", "-")}`} className="scroll-mt-0">
+              <section key={category} id={`cert-category-${category.toLowerCase().replaceAll(" ", "-")}`} aria-labelledby={`heading-${category.toLowerCase().replaceAll(" ", "-")}`} className="scroll-mt-20">
                 <div className="mb-5 flex items-center gap-4">
                   <h3 id={`heading-${category.toLowerCase().replaceAll(" ", "-")}`} className="text-lg font-medium tracking-tight text-[#2d3a30]">{category}</h3>
                   <span className="h-px flex-1 bg-[#eef1e8]" />
@@ -112,14 +112,14 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="experience" className="scroll-mt-0 border-t border-[#354432]/[0.12] py-16 sm:py-20">
+        <section id="experience" className="scroll-mt-20 border-t border-[#354432]/[0.12] py-16 sm:py-20">
           <SectionHeading eyebrow="Virtual experience programmes" title="Applied projects with Forage." />
           <div className="grid gap-4">
             {virtualExperiences.map((experience) => <Reveal key={experience.number}><ExperienceCard {...experience} /></Reveal>)}
           </div>
         </section>
 
-        <section id="resume" className="scroll-mt-0 border-t border-[#354432]/[0.12] py-16 sm:py-20">
+        <section id="resume" className="scroll-mt-20 border-t border-[#354432]/[0.12] py-16 sm:py-20">
           <div className="grid gap-7 rounded-2xl border border-[#354432]/[0.12] bg-gradient-to-br from-white/95 to-[#f0f3e9]/75 p-6 sm:grid-cols-[1fr_auto] sm:items-center sm:p-9">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7">
               <div role="img" aria-label="Resume PDF" className="grid h-36 w-28 shrink-0 place-items-center rounded-lg border border-[#354432]/[0.16] bg-[#e8ede4]/85 text-xs font-medium tracking-[0.18em] text-[#57740e]">PDF</div>
@@ -136,7 +136,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="contact" className="scroll-mt-0 border-t border-[#354432]/[0.12] py-16 sm:py-20">
+        <section id="contact" className="scroll-mt-20 border-t border-[#354432]/[0.12] py-16 sm:py-20">
           <SectionHeading eyebrow="Contact" title="Start a conversation." />
           <p className="-mt-5 mb-7 max-w-2xl text-sm leading-6 text-[#657267] sm:text-base">Thoughtful questions, collaborative ideas and new work are always welcome.</p>
           <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
@@ -173,7 +173,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="matrix" className="scroll-mt-0 border-t border-[#354432]/[0.12] py-16 sm:py-20">
+        <section id="matrix" className="scroll-mt-20 border-t border-[#354432]/[0.12] py-16 sm:py-20">
           <div className="mb-7 max-w-2xl">
             <p className="mb-3 text-[11px] uppercase tracking-[0.22em] text-[#647168]">MATRIX · AI portfolio assistant</p>
             <h2 className="text-3xl font-medium tracking-[-0.04em] sm:text-4xl">Explore Aditya&apos;s portfolio.</h2>
