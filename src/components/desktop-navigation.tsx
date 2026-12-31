@@ -42,7 +42,7 @@ export function DesktopNavigation({ items }: { items: NavigationItem[] }) {
       {items.map((item) => {
         const isActive = item.href.slice(1) === active;
         return (
-          <a key={item.href} href={item.href} aria-current={isActive ? "location" : undefined} className={`border-b py-1 text-[11px] transition ${isActive ? "border-[#d6ff63]/70 text-[#d6ff63]" : "border-transparent text-white/55 hover:text-white"}`}>
+          <a key={item.href} href={item.href} aria-current={isActive ? "location" : undefined} className={`border-b py-1 text-[11px] transition ${isActive ? "border-[#d6ff63]/70 text-[#57740e]" : "border-transparent text-[#68746b] hover:text-[#263329]"}`}>
             {item.label}
           </a>
         );

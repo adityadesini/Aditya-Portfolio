@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: dark;
-  --background: #090a0d;
-  --foreground: #f1f0ed;
-  --muted: #99999e;
-  --line: rgba(255, 255, 255, 0.12);
+  color-scheme: light;
+  --background: #f7f7f1;
+  --foreground: #263329;
+  --muted: #738075;
+  --line: rgba(53, 68, 50, 0.14);
   --accent: #d6ff63;
+  --accent-ink: #668814;
 }
 
 * {
@@ -20,11 +21,112 @@ html {
 body {
   margin: 0;
   background:
-    radial-gradient(ellipse at 12% 12%, rgba(214, 255, 99, 0.045), transparent 28rem),
-    radial-gradient(ellipse at 88% 42%, rgba(255, 255, 255, 0.025), transparent 30rem),
+    radial-gradient(ellipse at 8% 5%, rgba(214, 255, 99, 0.26), transparent 28rem),
+    radial-gradient(ellipse at 92% 13%, rgba(199, 214, 228, 0.42), transparent 31rem),
+    radial-gradient(ellipse at 48% 53%, rgba(241, 233, 211, 0.42), transparent 38rem),
     var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+}
+
+.hero-artwork {
+  position: relative;
+  isolation: isolate;
+  min-height: 22rem;
+}
+
+@media (min-width: 640px) {
+  .hero-artwork {
+    min-height: 25rem;
+  }
+}
+
+.hero-scene-fallback {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(214, 255, 99, 0.26), transparent 42%),
+    radial-gradient(ellipse at 68% 35%, rgba(198, 181, 224, 0.16), transparent 34%),
+    radial-gradient(ellipse at 30% 68%, rgba(142, 199, 192, 0.14), transparent 32%);
+}
+
+.contact-artwork-fallback {
+  background:
+    radial-gradient(ellipse at 50% 52%, rgba(214, 255, 99, 0.24), transparent 28%),
+    radial-gradient(ellipse at 62% 39%, rgba(198, 181, 224, 0.22), transparent 25%),
+    radial-gradient(ellipse at 38% 62%, rgba(142, 199, 192, 0.18), transparent 24%);
+}
+
+.contact-artwork-fallback::before,
+.contact-artwork-fallback::after {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: min(58%, 20rem);
+  aspect-ratio: 1;
+  border: 1px solid rgba(128, 144, 118, 0.32);
+  border-radius: 50%;
+  content: "";
+  transform: translate(-50%, -50%) rotate(-24deg) scaleY(0.38);
+}
+
+.contact-artwork-fallback::after {
+  width: min(75%, 25rem);
+  border-color: rgba(168, 145, 194, 0.34);
+  transform: translate(-50%, -50%) rotate(58deg) scaleY(0.34);
+}
+
+.hero-artwork::before,
+.hero-artwork::after {
+  position: absolute;
+  z-index: -1;
+  border-radius: 9999px;
+  content: "";
+  pointer-events: none;
+}
+
+.hero-artwork::before {
+  inset: 5% 9% 15%;
+  background: radial-gradient(circle, rgba(214, 255, 99, 0.44), rgba(214, 255, 99, 0.08) 48%, transparent 72%);
+  filter: blur(12px);
+}
+
+.hero-artwork::after {
+  top: 18%;
+  right: 4%;
+  width: 0.42rem;
+  height: 0.42rem;
+  background: #9ab63f;
+  box-shadow: -16rem 5rem 0 -1px #c0a5dd, -8rem -2rem 0 -1px #8fc7c4, -2rem 10rem 0 -1px #b6c574;
+}
+
+.hero-glass {
+  border: 1px solid rgba(53, 68, 50, 0.12);
+  background: linear-gradient(145deg, rgba(255, 255, 252, 0.74), rgba(245, 247, 238, 0.44));
+  box-shadow: 0 30px 80px rgba(56, 65, 41, 0.12), inset 0 1px rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(18px);
+}
+
+.card-3d {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card-3d {
+    transition: transform 280ms cubic-bezier(0.2, 0.75, 0.25, 1), box-shadow 280ms ease, border-color 280ms ease;
+  }
+
+  .card-3d:hover,
+  .card-3d:focus-within {
+    transform: perspective(1100px) rotateX(0.8deg) rotateY(-0.9deg) translate3d(0, -4px, 8px);
+  }
 }
 
 ::selection {
@@ -60,5 +162,11 @@ textarea {
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .card-3d,
+  .card-3d:hover,
+  .card-3d:focus-within {
+    transform: none !important;
   }
 }
