@@ -1,0 +1,8 @@
+node_modules/
+.next/
+/out/
+/build/
+*.tsbuildinfo
+.env*
+.vercel
+public/Documents/Aditya_Desini_Business Analytics_Student_Resume_Portfolio.pdf
